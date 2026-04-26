@@ -5,6 +5,7 @@ def main(repoPath):
         output = subprocess.run(
             ["git", "diff", "--name-status"],
             cwd=repoPath, capture_output=True, text=True,
+            creationflags=subprocess.CREATE_NO_WINDOW,
         )
         return output.stdout
     except Exception as e:

@@ -8,6 +8,7 @@ import socket
 import subprocess
 import sys
 import time
+import os
 from pathlib import Path
 import window as w
 from pyder import *
@@ -126,6 +127,7 @@ def compileApp():
         cwd=projectRoot,
         check=True,
     )
+    os.remove(f"{pyder_projectName}.spec")
 
 def main():
     parser = argparse.ArgumentParser()
